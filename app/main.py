@@ -539,6 +539,18 @@ def my_profile(user=Depends(current_user)):
     return redirect(f"/u/{user['username']}")
 
 
+@app.post("/profil/zobrazeni")
+def save_display(
+    request: Request,
+    show_done_count: str = Form(""),
+    user=Depends(current_user),
+    conn=Depends(get_db),
+):
+    conn.execute("UPDATE users SET show_done_count = ? WHERE id = ?", (int(bool(show_done_count)), user["id"]))
+    conn.commit()
+    return redirect("/profil", request, ok="Zobrazení uloženo")
+
+
 # ---------- settings ----------
 
 

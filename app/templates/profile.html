@@ -61,4 +61,17 @@
   </div>
 </section>
 
+{% if is_me %}
+<section>
+  <h2 class="section-title">Zobrazení</h2>
+  <form method="post" action="/profil/zobrazeni" class="card stack">
+    <label class="switch-row">
+      <span>V přehledu ukázat u mých splněných dní počet kliků místo ✓</span>
+      <input type="checkbox" name="show_done_count" class="switch" {% if user.show_done_count %}checked{% endif %}>
+    </label>
+    <button class="btn primary">Uložit</button>
+  </form>
+</section>
+{% endif %}
+
 {% endblock %}
